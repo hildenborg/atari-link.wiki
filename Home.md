@@ -10,12 +10,12 @@ If you aren't a developer and only want a ACSI SD-Card hard disk emulator, then 
 * Hardware should be "easy" to build.
 
 The solution is a device that connects to the Atari RS-232 port, the ACSI port and the PC USB port.  
-This may sound simple, but it is filled with potential problems. If you want to know more about the problems and solutions, check out the [dedicated page for it.](ProblemsSolutions.md)  
+This may sound simple, but it is filled with potential problems. If you want to know more about the problems and solutions, check out the [dedicated page for it.](ProblemsSolutions)  
 
 ## Hardware:
 The hardware was designed with the goal of being possible for anyone with a hobby level of soldering knowledge to build.  
 So no soldering of surface mount components. Several design desitions have been made to avoid mistakes when building the hardware.  
-For information about building the hardware, check out the [dedicated page.](BuildHardware.md)  
+For information about building the hardware, check out the [dedicated page.](BuildHardware)  
 
 ## Config:
 The SD-Card used by the hardware needs to be configured for the firmware to know what to do. The SD-Card needs to be formatted in FAT/exFAT, and it should contain a "config.txt" file together with at least one Atari hard disk image.  
@@ -58,5 +58,5 @@ There can be up to eight `Drive:`, but the limit may be less depending on system
 * `Version:` Version string (max 4 chars). Default: 1.0b
 
 It is not recommended to have "WRITEABLE" enabled for both `Acsi:` and `USB:` on the same drive, as it most likely will end up in a corrupted drive.  
-If `USB:` isn't "INVISIBLE", and `Acsi:` or `USB:` is WRITEABLE, then the performance of the drive will be lowered. The reason to this is described in: [problems and solutions.](ProblemsSolutions.md)
+If `USB:` isn't "INVISIBLE", and `Acsi:` or `USB:` is WRITEABLE, then the performance of the drive will be lowered. The reason to this is described in: [problems and solutions.](ProblemsSolutions)
 
