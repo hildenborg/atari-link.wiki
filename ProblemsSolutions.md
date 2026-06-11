@@ -41,17 +41,22 @@ If `USB:` is not set to "INVISIBLE", then the drive is shared between the Atari 
 
 
 ## Windows issues
-Windows have on several occations shown itself to be problematic and many lines of code have been made just to go around windows bugs and idiotic behaviour.  
+Windows have on several occations shown itself to be limited, buggy and irritating when it comes to USB drives.  
+The issues and possible solutions are listed below.
 
-### Problem 1
+### Issue 1
 Any drive that is writeable by the PC will have Windows creating a folder called: "System Volume Information" and frequently store information to it.  
 Solution:  
-On a non-windows system, create an empty file on the drive image called: "System Volume Information". And windows is not able to store that information.
+Create an empty file on the drive image called: "System Volume Information". And windows is not able to create the folder and store information.
 
-### Problem 2
-Windows is very picky with how physical and logical sectors is used in the FAT format. Some drive images simply will not work on Windows. This is a Windows bug.
+### Issue 2
+Windows is very picky with how physical and logical sectors is used in the FAT format. Some drive images simply will not work on Windows. This is a Windows bug and no workaround exists.
 
-### Problem 3
+### Issue 3
 Windows will read your USB drive, and if it doesn't like the MBR/VBR, then it will write its own without asking you if that is something you want.  
-Just to be clear: **Windows will without asking alter the MBR/VBR of your SD-Card/USB drive the moment you insert it into the computer!**  
+To be clear: **Windows will silently modify the MBR/VBR of your SD-Card/USB drive when you plug it in!**  
 This would destroy any TOS drive if we allowed it to do that. So the Atari-Link device will chache those sectors and let Windows modify them in cache but never write them back to drive.
+
+### Issue 4
+If the hard disk image on the SD-Card have more than one partition, then Windows will not discover more than one partition.  
+This can be worked around by setting the `Drive:` parameter: `PartToLun:` to "YES". This will make each partition into a separate USB drive.
