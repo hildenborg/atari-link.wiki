@@ -119,11 +119,11 @@ When this is done we will have a more stable platform:
 ![Pin 1 and 2 soldered](images/pin1_2_soldered.jpg)
 
 Now we just need to repeat the work and put a wire into every ACSI hole:
-![All pins mounted](pins_mounted.jpg)
+![All pins mounted](images/pins_mounted.jpg)
 
 Solder all the pins and remove the DB-25 connector. If you turn the PCB around, it should now look like this:  
 (NOTE: there should be no empty unsoldered holes in the PCB)  
-![All soldered](backside_finished.jpg)
+![All soldered](images/backside_finished.jpg)
 
 ## Build cable steps
 The cable is designed to be quick to build without having to keep track of which cable should go to which pin.  
@@ -132,40 +132,40 @@ The cable is designed to be quick to build without having to keep track of which
 There are many different flat cable IDC connectors, so the one you use may differ in how it is assembled.  
 The vital part in any case, is to keep track of how the flat cable is oriented to the connector. In the image below, I have decided to place the IDC connector with the 
 notch up and the color coded flat cable with the black conductor to the right side of the IDC connector:  
-![IDC orientation](idc_cable_1.jpg)
+![IDC orientation](images/idc_cable_1.jpg)
 
 First put the flat cable through the connector and press hard on the connector to close it up:  
-![IDC closed](idc_cable_2.jpg)
+![IDC closed](images/idc_cable_2.jpg)
 
 In case your connector have pull out protection, then wrap the cable around:  
-![IDC wrap](idc_cable_3.jpg)
+![IDC wrap](images/idc_cable_3.jpg)
 
 And put the pull out protection in place:  
-![IDC protect](idc_cable_4.jpg)
+![IDC protect](images/idc_cable_4.jpg)
 
 The finished contact looks like this:
 (NOTE: the black conductor is to the right.)  
-![IDC closed](idc_cable_5.jpg)
+![IDC closed](images/idc_cable_5.jpg)
 
 ### Step2 - adjust flat cable
 The IDC connector needs ten conductors, but the DB-9 connector can only take nine. So we need to remove one conductor.  
 Use your nails (or a sharp knife) to separate the outmost conductor on the opposite side of the black conductor:  
-![Conductor separated](flat_cable1.jpg)
+![Conductor separated](images/flat_cable1.jpg)
 
 Then pull it lose all the way to the IDC connector and cut it off.  
 It should look like this:  
-![Conductor cut](flat_cable2.jpg)
+![Conductor cut](images/flat_cable2.jpg)
 
 ### Step3 - mount DB-9 connector
 As with the IDC connectors, there are many variants of how the DB-9 connector is assembled. And like the IDC connector, the vital part is how the flat cable is oriented to the DB-9 connector.  
 In this case we orient the DB-9 connector and cable so they go together like this:  
-![DB-9 orientation](dsub_cable_1.jpg)
+![DB-9 orientation](images/dsub_cable_1.jpg)
 
 Insert cable and press connector together to get this:  
-![DB-9 closed](dsub_cable_2.jpg)
+![DB-9 closed](images/dsub_cable_2.jpg)
 
 And with the pull out protection:  
-![DB-9 protect](dsub_cable_3.jpg)
+![DB-9 protect](images/dsub_cable_3.jpg)
 
 When all is done and the cable is plugged into the device, this is what you should see:  
 ![Atari-Link DB-9 example](images/complete_dsub9.jpg)
