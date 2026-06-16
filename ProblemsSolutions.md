@@ -55,7 +55,7 @@ Windows is very picky with how physical and logical sectors is used in the FAT f
 ### Issue 3
 Windows will read your USB drive, and if it doesn't like the MBR/VBR, then it will write its own without asking you if that is something you want.  
 To be clear: **Windows will silently modify the MBR/VBR of your SD-Card/USB drive when you plug it in!**  
-This would destroy any TOS drive if we allowed it to do that. So the Atari-Link device will chache those sectors and let Windows modify them in cache but never write them back to drive.
+This would destroy any TOS drive if we allowed it to do that. So the Atari-Link device will cache those sectors and let Windows modify them in cache but never write them back to drive.
 
 ### Issue 4
 If the hard disk image on the SD-Card have more than one partition, then Windows will not discover more than one partition.  
