@@ -5,17 +5,18 @@ If you aren't a developer and only want a ACSI SD-Card hard disk emulator, then 
 ## Project goals:
 * Must work on any Atari ST/TT computer.
 * Must work on any TOS version.
+* No driver or software needed on Atari or PC.
 * Must provide serial communication between Atari and PC.
 * Must provide fast file transfers between Atari and PC.
 * Hardware should be "easy" to build.
 
 The solution is a device that connects to the Atari RS-232 port, the ACSI port and the PC USB port.  
-This may sound simple, but it is filled with potential problems. If you want to know more about the problems and solutions, check out the [dedicated page for it.](ProblemsSolutions)  
+This may sound simple, but it is filled with potential problems. There is a page describing [problems and solutions](ProblemsSolutions) if you want to know more.  
 
 ## Hardware:
 The hardware was designed with the goal of being possible for anyone with a hobby level of soldering knowledge to build.  
 So no soldering of surface mount components. Several design desitions have been made to avoid mistakes when building the hardware.  
-For information about building the hardware, check out the [dedicated page.](BuildHardware)  
+Check out the [build hardware page](BuildHardware) for a detailed step by step guide of building and setting up a device.  
 
 ## Config:
 The SD-Card used by the hardware needs to be configured for the firmware to know what to do. The SD-Card needs to be formatted in FAT/exFAT, and it should contain a "config.txt" file together with at least one Atari hard disk image.  
