@@ -21,8 +21,8 @@ If you do not have KiCad installed to view the design files, then there is a [pd
 ## Parts needed
 [The PCB can be ordered from PCBWay]("https://www.pcbway.com/project/shareproject/Atari_Link_PCB_85de04b3.html).  
 **NOTE!:**  
-It is also possible to order it with components mounted, but I have not verified that the components are mounted correctly!  
-RS-232 cable and ACSI pins are not part of the PCB components!
+It is possible to order with components mounted, but do this on your own risk as no verification of proper mounting have been done!  
+RS-232 cable and ACSI pins are not part of the PCB components!  
 **END NOTE**  
 
 Parts list:  
@@ -203,7 +203,7 @@ This should make a USB drive appear. This drive contains two files: "GDBSRV.GTP"
 Now start your Atari and it should boot the image: "tos32mb_ahdi5_boot.img"  
 
 ## Alternative SD-Card
-If you have another SD-Card Mod or want to connect to an SD-Card another way, then the image below shows you how the Raspberry Pico pins are connected to the SD-Mod header pins.
+If you have another SD-Card Mod or want to connect to an SD-Card another way, then the image below shows you how the Raspberry Pico pins are connected to the SD-Mod header pins.  
 ![Atari-Link SD-Mod pins](images/sd_mod_pins.jpg)
 
 ## Alternative RS-232
@@ -212,7 +212,7 @@ First you need to know that the RS-232 port on the PCB is null-modem prepared, m
 The RS-232 pins on the PCB is numbered as the image below shows:  
 ![Atari-Link RS-232 pins](images/rs232_pins.jpg)
 The pin number 10 is unused and unconnected.  
-Pin 1 to 9 can be connected to pin 1 to 9 on a female DB-9 connector to get a working cable.  
+Pin 1 to 9 can be straight connected to pin 1 to 9 on a DB-9 connector to get a working cable.  
 To connect the PCB pins to a DB-25 connector, then connect the pins using this table:  
 | PCB pin   | DB-25 pin |
 | --------- | --------- |
