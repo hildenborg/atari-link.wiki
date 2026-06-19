@@ -226,7 +226,7 @@ To connect the PCB pins to a DB-25 connector, then connect the pins using this t
 | 8         | 5         |
 | 9         | 22        |
 
-### Conclusion
+## Conclusion
 The device will provide a hard disk emulator that also connects as a USB stick.  
 It also provides a USB to RS-232 null modem cable.  
 The setup using the released firmware and hard disk images will provide the Atari with: one boot disk where the Atari can read and write to, and one development disk where gdbserver resides. The development disk is read only to the Atari while USB can read and write to it.  
