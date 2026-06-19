@@ -175,7 +175,7 @@ When all is done and the cable is plugged into the device, this is what you shou
 
 ## Setting up
 The device must be flashed with firmware and have a SD-Card with hard disk images in it to work.  
-Go to: [https://github.com/hildenborg/atari-link/releases](Atari-Link releases) and download the latest "atari-link.zip" release and unpack it.  
+Go to: [Atari-Link releases](https://github.com/hildenborg/atari-link/releases) and download the latest "atari-link.zip" release and unpack it.  
 
 ### Step1 - install firmware
 On the Pico mounted on the device, press and hold the "bootsel" button while connecting a USB cable between the Pico and your PC.  
