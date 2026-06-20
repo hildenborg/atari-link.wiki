@@ -2,6 +2,7 @@
 The goals for the Atari-Link project are simple:
 * Must work on any Atari ST/TT computer.
 * Must work on any TOS version.
+* No driver or software needed on Atari or PC.
 * Must provide serial communication between Atari and PC.
 * Must provide fast file transfers between Atari and PC.
 * Hardware should be "easy" to build.
