@@ -19,7 +19,7 @@ Example of a device with a DB-9 to DB-25 adapter. Ready to use on a ST/STE:
 If you do not have KiCad installed to view the design files, then there is a [pdf of the schematics](images/schematic.pdf) if you need to have a closer look at something.
 
 ## Parts needed
-[The PCB can be ordered from PCBWay]("https://www.pcbway.com/project/shareproject/Atari_Link_PCB_85de04b3.html).  
+[The PCB can be ordered from PCBWay](https://www.pcbway.com/project/shareproject/Atari_Link_PCB_85de04b3.html).  
 **NOTE!:**  
 It is possible to order with components mounted, but do this on your own risk as no verification of proper mounting have been done!  
 RS-232 cable and ACSI pins are not part of the PCB components!  
