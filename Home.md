@@ -13,51 +13,34 @@ If you aren't a developer and only want a ACSI SD-Card hard disk emulator, then 
 The solution is a device that connects to the Atari RS-232 port, the ACSI port and the PC USB port.  
 This may sound simple, but it is filled with potential problems. There is a page describing [problems and solutions](ProblemsSolutions) if you want to know more.  
 
+## How it fits together:
+```
+              +--------------------+
+   PC  <=USB=>|     Atari-Link     |<=ACSI===>  Atari hard disk port
+              |  Pico + microSD    |<=RS-232=>  Atari modem port
+              +--------------------+
+```
+| PC sees (over one USB cable) | Atari sees                | Used for                          |
+| ---------------------------- | ------------------------- | --------------------------------- |
+| One or more USB drives       | One or more ACSI drives   | Moving programs to the Atari      |
+| One USB serial port          | The modem (RS-232) port   | gdb talking to gdbserver          |
+
+The drives are hard disk image files stored on the SD-Card, and "config.txt" on the same card decides who can see and write to each of them.
+
+## Where to start:
+1. [Build hardware](BuildHardware) - solder the device and the cable.
+2. [Getting started](GettingStarted) - install firmware, prepare the SD-Card and boot the Atari.
+3. [Debugging with VsCode and gdb](Debugging) - build and debug "hello world" on the Atari.
+
+## Reference:
+* [Configuration](Configuration) - everything in "config.txt".
+* [Disk images and drives](DiskImages) - image formats, sharing rules and transferring files.
+* [Serial port](SerialPort) - the RS-232 side.
+* [Firmware](Firmware) - updating, building and logging.
+* [Hardware reference](HardwareReference) - pins and signals.
+* [Troubleshooting](Troubleshooting) - LED codes and common problems.
+
 ## Hardware:
 The hardware was designed with the goal of being possible for anyone with a hobby level of soldering knowledge to build.  
 So no soldering of surface mount components. Several design desitions have been made to avoid mistakes when building the hardware.  
-Check out the [build hardware page](BuildHardware) for a detailed step by step guide of building and setting up a device.  
-
-## Config:
-The SD-Card used by the hardware needs to be configured for the firmware to know what to do. The SD-Card needs to be formatted in FAT/exFAT, and it should contain a "config.txt" file together with at least one Atari hard disk image.  
-The hard disk images are the same kind of images used by emulators such as Hatari.  
-  
-Config file example:  
-```
-Com:
-	Baud:		9600
-	Stop:		1
-	Parity:		0
-
-System:
-	AcsiId:		0
-
-Drive:
-	Image:		tos32mb.img
-	PartToLun:	YES
-	Acsi:		WRITEABLE
-	USB:		READABLE
-	Volume:		ATARI_RULES
-	Vendor:		IsPotato
-	Product:	AtariST SD Drive
-	Version:	1.0b
-```
-The file is a bit fragile, so be careful when editing it...  
-The example above sets up a drive that is read/write enabled on the Atari while read-only on PC.  
-`Com:`, `System:` and `Drive:` must begin on a new line.  
-There can be up to eight `Drive:`, but the limit may be less depending on system.  
-`AcsiId:` Is the ACSI device id the first `Drive:` will be assigned to. The following `Drive:` ACSI device id's will sequentually follow.  
-
-### Drive settings:  
-* `Image:` Is the name of the hard disk image to use for the drive.
-* `PartToLun:` If "YES" then the partitions of the hard disk image will be presented as separate drives when exposed to USB. If this is set to "NO", then Windows will fail to discover the partitions.
-* `Acsi:` Set the attributes for ACSI access: "READABLE" or "WRITEABLE" (writeable is also readable). 
-* `USB:` Set the attributes for USB access: "INVISIBLE", "READABLE" or "WRITEABLE" (writeable is also readable). "INVISIBLE" means that it is not exposed to USB.
-* `Volume:` Volume string (max 11 chars). Default: ATARI_RULES
-* `Vendor:` Vendor string (max 8 chars). Default: IsPotato
-* `Product:` Product string (max 16 chars). Default: AtariST SD Drive
-* `Version:` Version string (max 4 chars). Default: 1.0b
-
-It is not recommended to have "WRITEABLE" enabled for both `Acsi:` and `USB:` on the same drive, as it most likely will end up in a corrupted drive.  
-If `USB:` isn't "INVISIBLE", and `Acsi:` or `USB:` is WRITEABLE, then the performance of the drive will be lowered. The reason to this is described in: [problems and solutions.](ProblemsSolutions)
-
+Check out the [build hardware page](BuildHardware) for a detailed step by step guide of building and setting up a device.

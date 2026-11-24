@@ -174,33 +174,7 @@ When all is done and the cable is plugged into the device, this is what you shou
 ![Atari-Link DB-9 example](images/complete_dsub9.jpg)
 
 ## Setting up
-The device must be flashed with firmware and have a SD-Card with hard disk images in it to work.  
-Go to: [Atari-Link releases](https://github.com/hildenborg/atari-link/releases) and download the latest "atari-link.zip" release and unpack it.  
-
-### Step1 - install firmware
-On the Pico mounted on the device, press and hold the "bootsel" button while connecting a USB cable between the Pico and your PC.  
-A USB drive should appear on your PC and you can release the "bootsel" button.  
-From "atari-link.zip", drag and drop the file "atari_link.uf2" to the USB drive.  
-Disconnect the Pico USB cable.
-
-### Step2 - setup SD-Card
-Format a SD-Card in a FAT compatible format.  
-From "atari-link.zip", copy the following files to the SD-Card:  
-"tos32mb_ahdi5_boot.img"  
-"tos32mb_gdbsrv.img"  
-"config.txt"  
-  
-Insert the card into the device.
-
-### Step3 - testing
-It is assumed that you do not have any hard disk connected to your Atari.  
-If you do, then you need to change the "AcsiId" in the "config.txt" file.  
-  
-Put the device into your Ataris ACSI port and insert the RS-232 connector into the modem port.  
-Connect a USB cable between the device and your PC.  
-This should make a USB drive appear. This drive contains two files: "GDBSRV.GTP" and "GDBSRV.TTP". This is the "tos32mb_gdbsrv.img" that is visible as a USB drive.  
-  
-Now start your Atari and it should boot the image: "tos32mb_ahdi5_boot.img"  
+When the device and cable are built, continue with [getting started](GettingStarted) to install the firmware, prepare the SD-Card and test the device.
 
 ## Alternative SD-Card
 If you have another SD-Card Mod or want to connect to an SD-Card another way, then the image below shows you how the Raspberry Pico pins are connected to the SD-Mod header pins.  
