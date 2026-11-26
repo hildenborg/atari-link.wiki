@@ -33,6 +33,8 @@ cmake --build build
 ```
 The result is "build/atari_link.uf2", which is installed as described above.
 
+For the [SCSI variant](ScsiVariant), add `-DATARI_LINK_VARIANT=SCSI` and use another build directory.
+
 ## Logging
 For debugging the firmware itself. Do not use these in normal use.
 
@@ -48,6 +50,8 @@ A command in the log looks like this: `CMD bytes: 0x080000000100 -> 0`. The byte
 | -------------------- | ----------------------------------------------------------- |
 | `src/main.cpp`       | Startup, LED error codes                                    |
 | `src/acsi`           | ACSI port: PIO program and commands                         |
+| `src/scsi`           | SCSI port (SCSI variant): PIO program, phases and commands  |
+| `src/board`          | GPIO numbers for each variant                               |
 | `src/config`         | Reading of "config.txt"                                     |
 | `src/drive`          | Image files, TOS to DOS translation, access rules           |
 | `src/sd`             | SD-Card pins and speed                                      |

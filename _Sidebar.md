@@ -14,4 +14,5 @@
 **In depth**
 * [Firmware](Firmware)
 * [Hardware reference](HardwareReference)
+* [SCSI variant](ScsiVariant)
 * [Problems and solutions](ProblemsSolutions)

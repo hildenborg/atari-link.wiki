@@ -70,6 +70,7 @@ The default is the same as for gdbserver. Firmware up to and including Release2 
 | Setting   | Value                                                  | If missing |
 | --------- | ------------------------------------------------------ | ---------- |
 | `AcsiId:` | ACSI device id for the first drive, 0 to 7             | 0          |
+| `ScsiId:` | Same as `AcsiId:`, for the [SCSI variant](ScsiVariant)   | 0          |
 
 Drives get their id's in the order they are listed: with `AcsiId: 2` the first drive has id 2, the second id 3 and so on. Change it if other ACSI devices already use some id's.  
 Id 7 is reserved by some Atari systems, so avoid it if you can.

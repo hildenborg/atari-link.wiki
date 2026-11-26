@@ -39,6 +39,7 @@ The drives are hard disk image files stored on the SD-Card, and "config.txt" on 
 * [Firmware](Firmware) - updating, building and logging.
 * [Hardware reference](HardwareReference) - pins and signals.
 * [Troubleshooting](Troubleshooting) - LED codes and common problems.
+* [SCSI variant](ScsiVariant) - design for the SCSI port of the Atari TT (not yet built or tested).
 
 ## Hardware:
 The hardware was designed with the goal of being possible for anyone with a hobby level of soldering knowledge to build.  
