@@ -54,7 +54,7 @@ The RP2350B (QFN-80, 0.4mm pitch) and its 0402 parts are very hard to solder by 
 | D1        | SS14 Schottky, SMA                                      | 1   | TERMPWR from USB                                         |
 | F1        | Polyfuse 500mA, 1812, Bourns MF-MSMF050-2               | 1   |                                                          |
 | JP1       | 2 pin header and jumper                                 | 1   | Connects TERMPWR to DB25 pin 25                          |
-| J1        | DB25 male, right angle, PCB mount                       | 1   | Plugs into the TT                                        |
+| J1        | DB25 female, right angle, PCB mount                     | 1   | SCSI, see below                                          |
 | J2        | DB9 female, right angle, PCB mount                      | 1   | RS-232, see below                                        |
 | J3        | microSD socket, Wurth 693072010801 (push-push)          | 1   | Card slot on the board edge                              |
 | RN13, R10 | 4 x 10k array 0603 and 10k 0603                         | 2   | Pullups on all SD-Card data lines                        |
@@ -102,7 +102,7 @@ Do not use a null modem cable.
 | 9      | Not connected |                 |
 
 ## SCSI connector
-J1 uses the Macintosh DB25 SCSI pinout, which is assumed to be the same as on the TT.
+J1 is a female DB25 with the Macintosh DB25 SCSI pinout, which is assumed to be the same as on the TT. Connect it to the Atari with a straight DB25 male to DB25 male SCSI cable, the kind used for external Macintosh SCSI devices such as the Iomega Zip drive. Keep the cable short.
 
 | Pin | Signal | Pin | Signal | Pin | Signal  |
 | --- | ------ | --- | ------ | --- | ------- |
