@@ -17,7 +17,7 @@ So the board uses 74LVT parts between the RP2350B and the bus. They run on 3.3V,
 * 74LVT245 for the data bus, and one more for the bus signals that are only read.
 * 74LVT125 for REQ, BSY, MSG, C/D, I/O and DBP. Their inputs are tied to GND, so a buffer pulls the line low when it is enabled, and releases it otherwise (open drain).
 
-The RP2350B is soldered directly to the board, with the parts it needs: 3.3V regulator, the inductor and capacitors for its internal 1.1V regulator, 12MHz crystal, 16MB flash, micro USB and a BOOTSEL button. There is no reset button: disconnect USB to restart, or use SWD. The parts and values in this part of the design are copied from Raspberry Pi's [RP2350B Minimal design](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf) (MIT licensed). The PCB layout is not a copy of theirs.
+The RP2350B is soldered directly to the board, with the parts it needs: 3.3V regulator, the inductor and capacitors for its internal 1.1V regulator, 12MHz crystal, 16MB flash, micro USB and a BOOTSEL button. There is no reset button: disconnect USB to restart, or use SWD. The parts and values in this part of the design are copied from Raspberry Pi's [RP2350B Minimal design](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf) (MIT licensed). The layout of the core regulator (C14, C26, L1, R3, C30 and the copper between them) is copied from their RP2350B Minimal PCB (revision R4). The rest of the PCB layout is not a copy of theirs.
 
 ## Designed for manufacturing, not for building by hand
 The ACSI version is designed to be built by hand by a hobbyist. The SCSI variant is not. It is designed to be cheap to have manufactured and assembled by a PCB manufacturer, and it is not practical to build by hand:
@@ -35,7 +35,19 @@ The ACSI version is designed to be built by hand by a hobbyist. The SCSI variant
 | U1, C1-C5, J2 | Fitted | RS-232. Can be left off to make the board cheaper if the serial port is not needed. Then fit R11. |
 
 ### Board without RS-232
-If the RS-232 parts (U1, C1-C5 and J2) are left off, fit R11. It connects GPIO 34 to GND, and the firmware then knows that there is no serial port:
+These parts are only used by the RS-232 port, and can all be left off:
+
+| Ref    | Part                     | Use                                       |
+| ------ | ------------------------ | ----------------------------------------- |
+| U1     | MAX3232 RS-232 driver    | Converts the UART to RS-232 levels        |
+| C1, C2 | 100nF 0603               | Charge pump capacitors for U1             |
+| C3, C4 | 100nF 0603               | U1's +5.5V and -5.5V supplies (V+ and V-) |
+| C5     | 100nF 0603               | Decoupling for U1                         |
+| J2     | DB9 female, right angle  | RS-232 connector                          |
+
+Everything else is still needed: the SCSI connector J1, the RP2350B U2 and the rest of the board do not depend on the RS-232 parts.
+
+If the RS-232 parts are left off, fit R11 (0 ohm 0603). It connects GPIO 34 to GND, and the firmware then knows that there is no serial port:
 * The UART is not started.
 * The PC only sees the USB drive. The USB serial port is not reported, so no unused serial port appears on the PC. The board then uses USB product id 0x4002 instead of 0x4003, so the PC does not mix up the two kinds of board.
 
@@ -48,7 +60,7 @@ Without R11, the firmware assumes that the RS-232 parts are fitted.
 | U2        | RP2350B (QFN-80)                                        | 1   |                                                          |
 | U7        | NCP1117ST33T3G (SOT-223)                                | 1   | 3.3V regulator                                           |
 | U8        | W25Q128JVSIQ (SOIC-8 208mil)                            | 1   | 16MB flash                                               |
-| L1        | Abracon AOTA-B201610S3R3-101-T, 3.3uH                   | 1   | Must be this part, mounted with the polarity dot as Raspberry Pi's layout |
+| L1        | Abracon AOTA-B201610S3R3-101-T, 3.3uH                   | 1   | Must be this part. Mount it with its polarity dot at the dot on the PCB (pin 1) |
 | X1        | Abracon ABM8-272-T3, 12MHz                              | 1   | Must be this part                                        |
 | J4        | Micro USB, Amphenol 10103594-0001LF                     | 1   |                                                          |
 | J5        | Pin header 1x3, 2.54mm                                  | 0   | SWD: 1 SWCLK, 2 GND, 3 SWDIO. Do not populate            |
@@ -142,7 +154,7 @@ The Falcon has a 50 pin SCSI-2 connector. It should work with a Falcon to DB25 a
 ## Check before ordering a PCB
 The KiCad project is placed and routed, and passes DRC with no unconnected pads. Before ordering:
 1. Check the DB25 pinout against the TT documentation.
-2. Compare the layout around the RP2350B with Raspberry Pi's RP2350B Minimal PCB: the core regulator (L1 and its orientation, C26, C14, R3, C30) and the crystal are sensitive to layout. Their design can be downloaded from the link in the [hardware design guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf).
+2. The core regulator layout is copied from Raspberry Pi's RP2350B Minimal PCB. Their design can be downloaded from the link in the [hardware design guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf). The crystal is placed in the same way as theirs, but not copied exactly.
 3. The USB data lines are not impedance controlled. This is normally fine at USB full speed with lines this short.
 4. Check the design rules against the manufacturer's capabilities, and order the board assembled. When ordering, leave out the parts marked "do not populate" (J5, R11), and the RS-232 parts if they are not wanted (then fit R11).
 
