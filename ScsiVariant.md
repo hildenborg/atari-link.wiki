@@ -21,7 +21,7 @@ The RP2350B is soldered directly to the board, with the parts it needs: 3.3V reg
 
 ## Designed for manufacturing, not for building by hand
 The ACSI version is designed to be built by hand by a hobbyist. The SCSI variant is not. It is designed to be cheap to have manufactured and assembled by a PCB manufacturer, and it is not practical to build by hand:
-* The board is small, about 86 x 60mm, with 4 layers: signals on the outer layers, a GND plane and a 3.3V plane inside.
+* The board is small, about 87 x 61mm, with 4 layers: signals on the outer layers, a GND plane and a 3.3V plane inside.
 * Almost all parts are surface mount: the RP2350B (QFN-80, 0.4mm pitch), 0402 and 0603 resistors and capacitors, and SOIC chips. All parts are on the top side, so the board needs only one assembly pass.
 * The only through-hole parts are the DB25 (J1), the DB9 (J2), the TERMPWR jumper (JP1) and the SWD header (J5). The manufacturer can fit them, or they can be soldered by hand afterwards.
 * The design rules in the KiCad project follow PCBWay's [standard PCB capabilities](https://www.pcbway.com/capabilities.html): 0.1mm minimum track and spacing, 0.15mm minimum annular ring, and no holes smaller than 0.2mm, which avoids the extra charge for small holes. The tracks use 0.15mm spacing, so other manufacturers with similar standard capabilities should also work. Check the DRC against your manufacturer's rules before ordering.
@@ -55,6 +55,8 @@ Without R11, the firmware assumes that the RS-232 parts are fitted.
 
 ## Parts
 
+Every part in the KiCad schematic has "Manufacturer" and "MPN" fields, so the BOM exported from KiCad can be sent to the manufacturer as it is. The footprints of J1 and J2 follow Würth's recommended hole pattern, so another DB25/DB9 can only be used if it has the same pattern: pin rows 2.77 x 2.84mm, the row nearest the edge 8.0mm from the board edge, and 3.2mm mounting holes between the rows.
+
 | Ref       | Part                                                    | Qty | Note                                                     |
 | --------- | ------------------------------------------------------- | --- | -------------------------------------------------------- |
 | U2        | RP2350B (QFN-80)                                        | 1   |                                                          |
@@ -87,8 +89,8 @@ Without R11, the firmware assumes that the RS-232 parts are fitted.
 | D1        | SS14 Schottky, SMA                                      | 1   | TERMPWR from USB                                         |
 | F1        | Polyfuse 500mA, 1812, Bourns MF-MSMF050-2               | 1   |                                                          |
 | JP1       | 2 pin header and jumper                                 | 1   | Connects TERMPWR to DB25 pin 25                          |
-| J1        | DB25 female, right angle, PCB mount                     | 1   | SCSI, see below                                          |
-| J2        | DB9 female, right angle, PCB mount                      | 1   | RS-232, see below                                        |
+| J1        | DB25 female, right angle, Würth 618025231121            | 1   | SCSI, see below                                          |
+| J2        | DB9 female, right angle, Würth 618009231121             | 1   | RS-232, see below                                        |
 | J3        | microSD socket, Wurth 693072010801 (push-push)          | 1   | Card slot on the board edge                              |
 | RN13, R10 | 4 x 10k array 0603 and 10k 0603                         | 2   | Pullups on all SD-Card data lines                        |
 | C33, C34  | 10uF 0805 and 100nF 0603                                | 2   | SD-Card supply                                           |
@@ -135,7 +137,7 @@ Do not use a null modem cable.
 | 9      | Not connected |                 |
 
 ## SCSI connector
-J1 is a female DB25 with the Macintosh DB25 SCSI pinout, which is assumed to be the same as on the TT. Connect it to the Atari with a straight DB25 male to DB25 male SCSI cable, the kind used for external Macintosh SCSI devices such as the Iomega Zip drive. Keep the cable short.
+J1 is a female DB25 with the Macintosh DB25 SCSI pinout, which is the same as on the TT (checked with a multimeter on a TT: DB3 is on pin 10). Some German TT documentation has DB3 and DB4 swapped (pins 10 and 23); that table is wrong. Connect it to the Atari with a straight DB25 male to DB25 male SCSI cable, the kind used for external Macintosh SCSI devices such as the Iomega Zip drive. Keep the cable short.
 
 | Pin | Signal | Pin | Signal | Pin | Signal  |
 | --- | ------ | --- | ------ | --- | ------- |
@@ -153,10 +155,9 @@ The Falcon has a 50 pin SCSI-2 connector. It should work with a Falcon to DB25 a
 
 ## Check before ordering a PCB
 The KiCad project is placed and routed, and passes DRC with no unconnected pads. Before ordering:
-1. Check the DB25 pinout against the TT documentation.
-2. The core regulator layout is copied from Raspberry Pi's RP2350B Minimal PCB. Their design can be downloaded from the link in the [hardware design guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf). The crystal is placed in the same way as theirs, but not copied exactly.
-3. The USB data lines are not impedance controlled. This is normally fine at USB full speed with lines this short.
-4. Check the design rules against the manufacturer's capabilities, and order the board assembled. When ordering, leave out the parts marked "do not populate" (J5, R11), and the RS-232 parts if they are not wanted (then fit R11).
+1. The core regulator layout is copied from Raspberry Pi's RP2350B Minimal PCB. Their design can be downloaded from the link in the [hardware design guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf). The crystal is placed in the same way as theirs, but not copied exactly.
+2. The USB data lines are not impedance controlled. This is normally fine at USB full speed with lines this short.
+3. Check the design rules against the manufacturer's capabilities, and order the board assembled. When ordering, leave out the parts marked "do not populate" (J5, R11), and the RS-232 parts if they are not wanted (then fit R11).
 
 ## GPIO
 
