@@ -17,9 +17,29 @@ So the board uses 74LVT parts between the RP2350B and the bus. They run on 3.3V,
 * 74LVT245 for the data bus, and one more for the bus signals that are only read.
 * 74LVT125 for REQ, BSY, MSG, C/D, I/O and DBP. Their inputs are tied to GND, so a buffer pulls the line low when it is enabled, and releases it otherwise (open drain).
 
-The RP2350B is soldered directly to the board, with the parts it needs: 3.3V regulator, the inductor and capacitors for its internal 1.1V regulator, 12MHz crystal, 16MB flash, micro USB and a BOOTSEL button. There is no reset button: disconnect USB to restart, or use SWD. This part of the design is a copy of Raspberry Pi's [RP2350B Minimal design](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf) (MIT licensed), with the same parts and values.
+The RP2350B is soldered directly to the board, with the parts it needs: 3.3V regulator, the inductor and capacitors for its internal 1.1V regulator, 12MHz crystal, 16MB flash, micro USB and a BOOTSEL button. There is no reset button: disconnect USB to restart, or use SWD. The parts and values in this part of the design are copied from Raspberry Pi's [RP2350B Minimal design](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf) (MIT licensed). The PCB layout is not a copy of theirs.
 
-The RP2350B (QFN-80, 0.4mm pitch) and its 0402 parts are very hard to solder by hand. Let the PCB manufacturer assemble at least that part of the board. The SCSI buffers are SOIC, and the rest of the board is through hole.
+## Designed for manufacturing, not for building by hand
+The ACSI version is designed to be built by hand by a hobbyist. The SCSI variant is not. It is designed to be cheap to have manufactured and assembled by a PCB manufacturer, and it is not practical to build by hand:
+* The board is small, about 86 x 60mm, with 4 layers: signals on the outer layers, a GND plane and a 3.3V plane inside.
+* Almost all parts are surface mount: the RP2350B (QFN-80, 0.4mm pitch), 0402 and 0603 resistors and capacitors, and SOIC chips. All parts are on the top side, so the board needs only one assembly pass.
+* The only through-hole parts are the DB25 (J1), the DB9 (J2), the TERMPWR jumper (JP1) and the SWD header (J5). The manufacturer can fit them, or they can be soldered by hand afterwards.
+* The design rules in the KiCad project follow PCBWay's [standard PCB capabilities](https://www.pcbway.com/capabilities.html): 0.1mm minimum track and spacing, 0.15mm minimum annular ring, and no holes smaller than 0.2mm, which avoids the extra charge for small holes. The tracks use 0.15mm spacing, so other manufacturers with similar standard capabilities should also work. Check the DRC against your manufacturer's rules before ordering.
+* Parts that most boards do not need are marked "do not populate" in KiCad, so they are left out of the BOM and the placement files.
+
+### Optional parts
+| Ref | Default | Use |
+| --- | ------- | --- |
+| J5  | Not fitted | SWD header for debugging with a Raspberry Pi Debug Probe. Solder a 1x3 pin header if needed. Firmware can always be installed over USB with BOOTSEL. |
+| R11 | Not fitted | 0 ohm resistor. Fit it when the RS-232 parts are left off, see below. |
+| U1, C1-C5, J2 | Fitted | RS-232. Can be left off to make the board cheaper if the serial port is not needed. Then fit R11. |
+
+### Board without RS-232
+If the RS-232 parts (U1, C1-C5 and J2) are left off, fit R11. It connects GPIO 34 to GND, and the firmware then knows that there is no serial port:
+* The UART is not started.
+* The PC only sees the USB drive. The USB serial port is not reported, so no unused serial port appears on the PC. The board then uses USB product id 0x4002 instead of 0x4003, so the PC does not mix up the two kinds of board.
+
+Without R11, the firmware assumes that the RS-232 parts are fitted.
 
 ## Parts
 
@@ -31,7 +51,8 @@ The RP2350B (QFN-80, 0.4mm pitch) and its 0402 parts are very hard to solder by 
 | L1        | Abracon AOTA-B201610S3R3-101-T, 3.3uH                   | 1   | Must be this part, mounted with the polarity dot as Raspberry Pi's layout |
 | X1        | Abracon ABM8-272-T3, 12MHz                              | 1   | Must be this part                                        |
 | J4        | Micro USB, Amphenol 10103594-0001LF                     | 1   |                                                          |
-| J5        | Pin header 1x3, 2.54mm                                  | 1   | SWD: 1 SWCLK, 2 GND, 3 SWDIO. Optional                   |
+| J5        | Pin header 1x3, 2.54mm                                  | 0   | SWD: 1 SWCLK, 2 GND, 3 SWDIO. Do not populate            |
+| R11       | 0 ohm 0603                                              | 0   | Do not populate. Fit only on boards without RS-232       |
 | SW1       | Wurth 434133025816 push button                          | 1   | BOOTSEL                                                  |
 | D2, R9    | LED 0603 and 470 ohm 0402                               | 1   | Status LED on GPIO 25                                    |
 | C11-C13   | 10uF 0805                                               | 3   |                                                          |
@@ -44,7 +65,7 @@ The RP2350B (QFN-80, 0.4mm pitch) and its 0402 parts are very hard to solder by 
 | R7, R8    | 27 ohm 0402                                             | 2   |                                                          |
 | U3, U4    | SN74LVT245BDW (SOIC-20 wide)                            | 2   | Must be LVT                                              |
 | U5, U6    | SN74LVT125D (SOIC-14)                                   | 2   | Must be LVT                                              |
-| U1        | MAX3232, SOIC-16                                        | 1   |                                                          |
+| U1        | MAX3232, SOIC-16                                        | 1   | Optional, with C1-C5 and J2, see "Board without RS-232"  |
 | RN1, RN12 | 4 x 10k resistor array 0603, e.g. Yageo YC164-JR-0710KL | 2   | Keeps the bus released while the RP2350 starts           |
 | RN2-RN6   | 4 x 220 ohm resistor array 0603, e.g. Yageo YC164-JR-07220RL | 5 | Termination to TERMPWR                               |
 | RN7-RN11  | 4 x 330 ohm resistor array 0603, e.g. Yageo YC164-JR-07330RL | 5 | Termination to GND                                   |
@@ -119,10 +140,11 @@ J1 is a female DB25 with the Macintosh DB25 SCSI pinout, which is assumed to be 
 The Falcon has a 50 pin SCSI-2 connector. It should work with a Falcon to DB25 adapter cable, but that has not been checked.
 
 ## Check before ordering a PCB
-The KiCad project has all parts placed, but it is **not routed**. Before routing and ordering:
+The KiCad project is placed and routed, and passes DRC with no unconnected pads. Before ordering:
 1. Check the DB25 pinout against the TT documentation.
-2. Route the RP2350B part as in Raspberry Pi's RP2350B Minimal PCB: the core regulator (L1 and its orientation, C26, C14, R3, C30) and the crystal are sensitive to layout. Their design can be downloaded from the link in the [hardware design guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf).
-3. Add a GND zone on both layers when routing.
+2. Compare the layout around the RP2350B with Raspberry Pi's RP2350B Minimal PCB: the core regulator (L1 and its orientation, C26, C14, R3, C30) and the crystal are sensitive to layout. Their design can be downloaded from the link in the [hardware design guide](https://datasheets.raspberrypi.com/rp2350/hardware-design-with-rp2350.pdf).
+3. The USB data lines are not impedance controlled. This is normally fine at USB full speed with lines this short.
+4. Check the design rules against the manufacturer's capabilities, and order the board assembled. When ordering, leave out the parts marked "do not populate" (J5, R11), and the RS-232 parts if they are not wanted (then fit R11).
 
 ## GPIO
 
@@ -136,7 +158,8 @@ The KiCad project has all parts placed, but it is **not routed**. Before routing
 | 14     | C/D out (U5)                 | 24     | DBP in (not used yet)     |
 | 15     | I/O out (U6)                 | 25     | Status LED (D2)           |
 | 16     | Data direction (U3)          | 36-39  | SD-Card: MISO, CS, SCK, MOSI |
-| 17     | Data buffer enable (U3)      | 44-47  | RS-232: TX, RX, CTS, RTS  |
+| 17     | Data buffer enable (U3)      | 34     | Low when R11 is fitted: no RS-232 |
+|        |                              | 44-47  | RS-232: TX, RX, CTS, RTS  |
 
 The same list is in "firmware/src/board/pins.h".
 
@@ -149,7 +172,7 @@ cmake --build build_scsi
 ```
 The result is "build_scsi/atari_link_scsi.uf2". Install it by holding the BOOTSEL button (SW1) while connecting USB, then copy the file to the drive that appears. The first time, the flash is empty and the RP2350B starts in this mode by itself.
 
-The board definition for the Pico SDK is "firmware/src/board/atari_link_scsi.h". The SWD header (J5: 1 SWCLK, 2 GND, 3 SWDIO) can be used with a Raspberry Pi Debug Probe, using its 3 pin cable with female jumper ends.
+The board definition for the Pico SDK is "firmware/src/board/atari_link_scsi.h". The SWD header (J5: 1 SWCLK, 2 GND, 3 SWDIO) is not fitted on assembled boards. Solder a 1x3 pin header there to use a Raspberry Pi Debug Probe, with its 3 pin cable with female jumper ends.
 
 The SCSI firmware:
 * Is a SCSI-2 target with asynchronous transfers. It does not disconnect, and rejects synchronous transfer requests, which makes the initiator use asynchronous transfers.

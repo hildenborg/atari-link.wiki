@@ -39,9 +39,11 @@ The drives are hard disk image files stored on the SD-Card, and "config.txt" on 
 * [Firmware](Firmware) - updating, building and logging.
 * [Hardware reference](HardwareReference) - pins and signals.
 * [Troubleshooting](Troubleshooting) - LED codes and common problems.
-* [SCSI variant](ScsiVariant) - design for the SCSI port of the Atari TT (not yet built or tested).
+* [SCSI variant](ScsiVariant) - design for the SCSI port of the Atari TT, made to be ordered assembled (not yet built or tested).
 
 ## Hardware:
-The hardware was designed with the goal of being possible for anyone with a hobby level of soldering knowledge to build.  
+The ACSI version was designed with the goal of being possible for anyone with a hobby level of soldering knowledge to build.  
 So no soldering of surface mount components. Several design desitions have been made to avoid mistakes when building the hardware.  
 Check out the [build hardware page](BuildHardware) for a detailed step by step guide of building and setting up a device.
+
+The [SCSI variant](ScsiVariant) has a different goal: to be cheap to manufacture. It is a small 4-layer board with surface mount parts, meant to be ordered assembled from a PCB manufacturer, and is not designed to be built by hand.
