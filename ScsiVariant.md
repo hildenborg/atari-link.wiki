@@ -100,6 +100,14 @@ The board has a single SCSI connector, so it is always at the end of the bus and
 
 The termination is always powered from USB through D1 and F1, whether JP1 is open or closed. JP1 only connects this termination power (TERMPWR) to DB25 pin 25.
 
+### Power-up order
+* Connect USB to the device before turning on the Atari.
+* Turn off the Atari before disconnecting USB.
+
+When the device has no USB power, its terminators have no power either, and they pull all the SCSI lines to an invalid level. The Atari may then see garbage on the bus, or the bus may hang, even if no SCSI drive is in use. The only exception is when JP1 is closed and the Atari supplies TERMPWR on pin 25, see below.
+
+The termination alone takes about 150mA from USB when the bus is idle, and more when the bus is busy. Use a USB port that gives the full 500mA, not an unpowered hub.
+
 ### When to close JP1
 Leave JP1 open unless one of these applies:
 * **The Atari does not power its own terminator.** The Atari is the other end of the bus and normally powers its own termination. Close JP1 only if it depends on TERMPWR from the bus.
