@@ -150,18 +150,19 @@ The KiCad project is placed and routed, and passes DRC with no unconnected pads.
 
 | GPIO   | Use                          | GPIO   | Use                       |
 | ------ | ---------------------------- | ------ | ------------------------- |
-| 2-9    | DB0-DB7 (U3)                 | 18     | ACK in                    |
+| 2-9    | DB0-DB7 (U3)                 | 18     | RST in                    |
 | 10     | DBP out (U6)                 | 19     | ATN in                    |
-| 11     | REQ out (U5)                 | 20     | SEL in                    |
-| 12     | BSY out (U5)                 | 21     | RST in                    |
-| 13     | MSG out (U5)                 | 22     | BSY in                    |
-| 14     | C/D out (U5)                 | 24     | DBP in (not used yet)     |
+| 11     | BSY out (U5)                 | 20     | ACK in                    |
+| 12     | C/D out (U5)                 | 21     | BSY in                    |
+| 13     | MSG out (U5)                 | 22     | SEL in                    |
+| 14     | REQ out (U5)                 | 24     | DBP in (not used yet)     |
 | 15     | I/O out (U6)                 | 25     | Status LED (D2)           |
 | 16     | Data direction (U3)          | 36-39  | SD-Card: MISO, CS, SCK, MOSI |
 | 17     | Data buffer enable (U3)      | 34     | Low when R11 is fitted: no RS-232 |
 |        |                              | 44-47  | RS-232: TX, RX, CTS, RTS  |
 
-The same list is in "firmware/src/board/pins.h".
+The same list is in "firmware/src/board/pins.h".  
+The buffer channels and terminator resistors are in the same order as the pins on the SCSI connector, to keep the tracks short. That is why the bus signals are not in alphabetical order.
 
 ## Firmware
 Build it like the ACSI firmware (see [firmware](Firmware)), but with the variant set and in its own build directory:
